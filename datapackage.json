@@ -1,0 +1,318 @@
+{
+  "name": "greenhouse-gas-index",
+  "title": "Greenhouse Gas Index: Warming by Gas",
+  "description": "How much extra heat long-lived greenhouse gases trap compared with 1750, by gas, every year since 1979. It has doubled in that time, and carbon dioxide accounts for four-fifths of the rise since 1990.",
+  "keywords": [
+    "greenhouse gas index",
+    "aggi",
+    "radiative forcing by gas",
+    "radiative forcing data",
+    "greenhouse gas warming",
+    "co2 equivalent concentration",
+    "methane warming effect",
+    "climate change data"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "US Public Domain",
+      "path": "https://gml.noaa.gov/about/disclaimer.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NOAA Global Monitoring Laboratory, Annual Greenhouse Gas Index (AGGI)",
+      "path": "https://gml.noaa.gov/aggi/aggi.html"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 550,
+    "gate": {
+      "minRows": 47,
+      "key": "year",
+      "maxKeyLoss": 0,
+      "dateField": "year",
+      "resources": {
+        "data/forcing-by-gas.csv": {
+          "minRows": 282,
+          "key": [
+            "year",
+            "gas"
+          ],
+          "dateField": "year"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/index.csv",
+      "name": "index",
+      "title": "Greenhouse gas index and forcing by gas, one row per year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "co2",
+            "type": "number",
+            "description": "Carbon dioxide: effective radiative forcing relative to 1750, watts per square metre.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "ch4",
+            "type": "number",
+            "description": "Methane: effective radiative forcing relative to 1750, watts per square metre.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "n2o",
+            "type": "number",
+            "description": "Nitrous oxide: effective radiative forcing relative to 1750, watts per square metre.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "cfcs",
+            "type": "number",
+            "description": "CFCs and related gases: effective radiative forcing relative to 1750, watts per square metre.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "hcfcs",
+            "type": "number",
+            "description": "HCFCs, the first substitutes for CFCs: effective radiative forcing relative to 1750, watts per square metre.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "hfcs",
+            "type": "number",
+            "description": "HFCs and related gases, the later substitutes: effective radiative forcing relative to 1750, watts per square metre.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "total",
+            "type": "number",
+            "description": "All long-lived greenhouse gases: effective radiative forcing relative to 1750, watts per square metre.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "co2_equivalent_ppm",
+            "type": "integer",
+            "description": "The carbon dioxide concentration that alone would give the same total forcing, parts per million.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "aggi",
+            "type": "number",
+            "description": "Annual Greenhouse Gas Index: total forcing divided by the 1990 total (1990 = 1).",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "aggi_change",
+            "type": "number",
+            "description": "Change in total forcing on the year before, as a percentage of the 1990 total. Blank for 1979."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/forcing-by-gas.csv",
+      "name": "forcing-by-gas",
+      "title": "Warming effect by gas, one row per year and gas",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "gas"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "gas",
+            "type": "string",
+            "description": "Carbon dioxide, Methane, Nitrous oxide, CFCs, HCFCs or HFCs.",
+            "constraints": {
+              "enum": [
+                "Carbon dioxide",
+                "Methane",
+                "Nitrous oxide",
+                "CFCs",
+                "HCFCs",
+                "HFCs"
+              ]
+            }
+          },
+          {
+            "name": "forcing",
+            "type": "number",
+            "description": "Effective radiative forcing relative to 1750, watts per square metre.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "share",
+            "type": "number",
+            "description": "Share of the year's total, %.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "forcing-by-gas",
+      "title": "The extra heat trapped by greenhouse gases has doubled since 1979",
+      "description": "Extra heat held in by long-lived greenhouse gases compared with 1750, watts per square metre. It went from 1.8 in 1979 to 3.6 in 2025. Carbon dioxide makes up two-thirds of today's total and most of the growth. CFCs, banned under the Montreal Protocol, have been slowly falling since the late 1990s.",
+      "resources": [
+        "forcing-by-gas"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 380,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.forcing)",
+            "as": "f"
+          },
+          {
+            "calculate": "indexof(['HFCs','HCFCs'], datum.gas) >= 0 ? 'HFCs and HCFCs' : datum.gas",
+            "as": "g"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "sum",
+                "field": "f",
+                "as": "w"
+              }
+            ],
+            "groupby": [
+              "yr",
+              "g"
+            ]
+          },
+          {
+            "calculate": "indexof(['Carbon dioxide', 'Methane', 'CFCs', 'Nitrous oxide', 'HFCs and HCFCs'], datum.g)",
+            "as": "o"
+          }
+        ],
+        "mark": {
+          "type": "area",
+          "line": false
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "format": "d",
+              "tickCount": 8,
+              "grid": false
+            },
+            "scale": {
+              "nice": false
+            }
+          },
+          "y": {
+            "field": "w",
+            "type": "quantitative",
+            "title": "Watts per square metre",
+            "stack": "zero"
+          },
+          "color": {
+            "field": "g",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "Carbon dioxide",
+                "Methane",
+                "CFCs",
+                "Nitrous oxide",
+                "HFCs and HCFCs"
+              ],
+              "range": [
+                "#111827",
+                "#4b5563",
+                "#8b929d",
+                "#b6bcc6",
+                "#dde1e6"
+              ]
+            },
+            "legend": {
+              "orient": "top"
+            }
+          },
+          "order": {
+            "field": "o",
+            "type": "quantitative"
+          },
+          "tooltip": [
+            {
+              "field": "yr",
+              "title": "Year",
+              "format": "d"
+            },
+            {
+              "field": "g",
+              "title": "Gas"
+            },
+            {
+              "field": "w",
+              "title": "Watts per square metre",
+              "format": ".2f"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

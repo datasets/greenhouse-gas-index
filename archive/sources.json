@@ -1,0 +1,12 @@
+{
+  "retrieved": "2026-12-22",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "AGGI_Table.csv",
+      "url": "https://gml.noaa.gov/aggi/AGGI_Table.csv",
+      "bytes": 2981,
+      "sha256": "b409de733051682f1a9412453e150198ae2dd834cb2c94cbaadc9622af7276bb"
+    }
+  ]
+}
